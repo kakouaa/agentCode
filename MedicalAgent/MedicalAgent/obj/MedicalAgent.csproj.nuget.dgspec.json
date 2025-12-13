@@ -1,0 +1,99 @@
+{
+  "format": 1,
+  "restore": {
+    "/mnt/f/agentCode/MedicalAgent/MedicalAgent/MedicalAgent.csproj": {}
+  },
+  "projects": {
+    "/mnt/f/agentCode/MedicalAgent/MedicalAgent/MedicalAgent.csproj": {
+      "version": "1.0.0",
+      "restore": {
+        "projectUniqueName": "/mnt/f/agentCode/MedicalAgent/MedicalAgent/MedicalAgent.csproj",
+        "projectName": "MedicalAgent",
+        "projectPath": "/mnt/f/agentCode/MedicalAgent/MedicalAgent/MedicalAgent.csproj",
+        "packagesPath": "/root/.nuget/packages/",
+        "outputPath": "/mnt/f/agentCode/MedicalAgent/MedicalAgent/obj/",
+        "projectStyle": "PackageReference",
+        "configFilePaths": [
+          "/root/.nuget/NuGet/NuGet.Config"
+        ],
+        "originalTargetFrameworks": [
+          "net8.0"
+        ],
+        "sources": {
+          "https://api.nuget.org/v3/index.json": {}
+        },
+        "frameworks": {
+          "net8.0": {
+            "targetAlias": "net8.0",
+            "projectReferences": {}
+          }
+        },
+        "warningProperties": {
+          "warnAsError": [
+            "NU1605"
+          ]
+        },
+        "restoreAuditProperties": {
+          "enableAudit": "true",
+          "auditLevel": "low",
+          "auditMode": "direct"
+        }
+      },
+      "frameworks": {
+        "net8.0": {
+          "targetAlias": "net8.0",
+          "dependencies": {
+            "Azure.AI.OpenAI": {
+              "target": "Package",
+              "version": "[2.7.0-beta.2, )"
+            },
+            "Azure.Identity": {
+              "target": "Package",
+              "version": "[1.17.1, )"
+            },
+            "Microsoft.Agents.AI": {
+              "target": "Package",
+              "version": "[1.0.0-preview.251204.1, )"
+            },
+            "Microsoft.Agents.AI.Hosting": {
+              "target": "Package",
+              "version": "[1.0.0-preview.251204.1, )"
+            },
+            "Microsoft.Agents.AI.OpenAI": {
+              "target": "Package",
+              "version": "[1.0.0-preview.251204.1, )"
+            },
+            "OpenAI": {
+              "target": "Package",
+              "version": "[2.7.0, )"
+            },
+            "Swashbuckle.AspNetCore": {
+              "target": "Package",
+              "version": "[6.6.2, )"
+            }
+          },
+          "imports": [
+            "net461",
+            "net462",
+            "net47",
+            "net471",
+            "net472",
+            "net48",
+            "net481"
+          ],
+          "assetTargetFallback": true,
+          "warn": true,
+          "frameworkReferences": {
+            "Microsoft.AspNetCore.App": {
+              "privateAssets": "none"
+            },
+            "Microsoft.NETCore.App": {
+              "privateAssets": "all"
+            }
+          },
+          "runtimeIdentifierGraphPath": "/usr/share/dotnet/sdk/8.0.416/PortableRuntimeIdentifierGraph.json"
+        }
+      }
+    }
+  }
+}

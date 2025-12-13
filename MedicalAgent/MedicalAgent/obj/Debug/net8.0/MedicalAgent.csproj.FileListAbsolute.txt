@@ -1,0 +1,187 @@
+/mnt/d/Visual Studio/source/MedicalAgent/MedicalAgent/bin/Debug/net8.0/appsettings.Development.json
+/mnt/d/Visual Studio/source/MedicalAgent/MedicalAgent/bin/Debug/net8.0/appsettings.json
+/mnt/d/Visual Studio/source/MedicalAgent/MedicalAgent/bin/Debug/net8.0/MedicalAgent
+/mnt/d/Visual Studio/source/MedicalAgent/MedicalAgent/bin/Debug/net8.0/MedicalAgent.deps.json
+/mnt/d/Visual Studio/source/MedicalAgent/MedicalAgent/bin/Debug/net8.0/MedicalAgent.runtimeconfig.json
+/mnt/d/Visual Studio/source/MedicalAgent/MedicalAgent/bin/Debug/net8.0/MedicalAgent.dll
+/mnt/d/Visual Studio/source/MedicalAgent/MedicalAgent/bin/Debug/net8.0/MedicalAgent.pdb
+/mnt/d/Visual Studio/source/MedicalAgent/MedicalAgent/bin/Debug/net8.0/Azure.AI.OpenAI.dll
+/mnt/d/Visual Studio/source/MedicalAgent/MedicalAgent/bin/Debug/net8.0/Azure.Core.dll
+/mnt/d/Visual Studio/source/MedicalAgent/MedicalAgent/bin/Debug/net8.0/Azure.Identity.dll
+/mnt/d/Visual Studio/source/MedicalAgent/MedicalAgent/bin/Debug/net8.0/Microsoft.Agents.AI.dll
+/mnt/d/Visual Studio/source/MedicalAgent/MedicalAgent/bin/Debug/net8.0/Microsoft.Agents.AI.Abstractions.dll
+/mnt/d/Visual Studio/source/MedicalAgent/MedicalAgent/bin/Debug/net8.0/Microsoft.Agents.AI.Hosting.dll
+/mnt/d/Visual Studio/source/MedicalAgent/MedicalAgent/bin/Debug/net8.0/Microsoft.Agents.AI.OpenAI.dll
+/mnt/d/Visual Studio/source/MedicalAgent/MedicalAgent/bin/Debug/net8.0/Microsoft.Agents.AI.Workflows.dll
+/mnt/d/Visual Studio/source/MedicalAgent/MedicalAgent/bin/Debug/net8.0/Microsoft.Bcl.AsyncInterfaces.dll
+/mnt/d/Visual Studio/source/MedicalAgent/MedicalAgent/bin/Debug/net8.0/Microsoft.Extensions.AI.dll
+/mnt/d/Visual Studio/source/MedicalAgent/MedicalAgent/bin/Debug/net8.0/Microsoft.Extensions.AI.Abstractions.dll
+/mnt/d/Visual Studio/source/MedicalAgent/MedicalAgent/bin/Debug/net8.0/Microsoft.Extensions.AI.OpenAI.dll
+/mnt/d/Visual Studio/source/MedicalAgent/MedicalAgent/bin/Debug/net8.0/Microsoft.Extensions.Caching.Abstractions.dll
+/mnt/d/Visual Studio/source/MedicalAgent/MedicalAgent/bin/Debug/net8.0/Microsoft.Extensions.Configuration.dll
+/mnt/d/Visual Studio/source/MedicalAgent/MedicalAgent/bin/Debug/net8.0/Microsoft.Extensions.Configuration.Abstractions.dll
+/mnt/d/Visual Studio/source/MedicalAgent/MedicalAgent/bin/Debug/net8.0/Microsoft.Extensions.Configuration.Binder.dll
+/mnt/d/Visual Studio/source/MedicalAgent/MedicalAgent/bin/Debug/net8.0/Microsoft.Extensions.Configuration.CommandLine.dll
+/mnt/d/Visual Studio/source/MedicalAgent/MedicalAgent/bin/Debug/net8.0/Microsoft.Extensions.Configuration.EnvironmentVariables.dll
+/mnt/d/Visual Studio/source/MedicalAgent/MedicalAgent/bin/Debug/net8.0/Microsoft.Extensions.Configuration.FileExtensions.dll
+/mnt/d/Visual Studio/source/MedicalAgent/MedicalAgent/bin/Debug/net8.0/Microsoft.Extensions.Configuration.Json.dll
+/mnt/d/Visual Studio/source/MedicalAgent/MedicalAgent/bin/Debug/net8.0/Microsoft.Extensions.Configuration.UserSecrets.dll
+/mnt/d/Visual Studio/source/MedicalAgent/MedicalAgent/bin/Debug/net8.0/Microsoft.Extensions.DependencyInjection.dll
+/mnt/d/Visual Studio/source/MedicalAgent/MedicalAgent/bin/Debug/net8.0/Microsoft.Extensions.DependencyInjection.Abstractions.dll
+/mnt/d/Visual Studio/source/MedicalAgent/MedicalAgent/bin/Debug/net8.0/Microsoft.Extensions.Diagnostics.dll
+/mnt/d/Visual Studio/source/MedicalAgent/MedicalAgent/bin/Debug/net8.0/Microsoft.Extensions.Diagnostics.Abstractions.dll
+/mnt/d/Visual Studio/source/MedicalAgent/MedicalAgent/bin/Debug/net8.0/Microsoft.Extensions.FileProviders.Abstractions.dll
+/mnt/d/Visual Studio/source/MedicalAgent/MedicalAgent/bin/Debug/net8.0/Microsoft.Extensions.FileProviders.Physical.dll
+/mnt/d/Visual Studio/source/MedicalAgent/MedicalAgent/bin/Debug/net8.0/Microsoft.Extensions.FileSystemGlobbing.dll
+/mnt/d/Visual Studio/source/MedicalAgent/MedicalAgent/bin/Debug/net8.0/Microsoft.Extensions.Hosting.dll
+/mnt/d/Visual Studio/source/MedicalAgent/MedicalAgent/bin/Debug/net8.0/Microsoft.Extensions.Hosting.Abstractions.dll
+/mnt/d/Visual Studio/source/MedicalAgent/MedicalAgent/bin/Debug/net8.0/Microsoft.Extensions.Logging.dll
+/mnt/d/Visual Studio/source/MedicalAgent/MedicalAgent/bin/Debug/net8.0/Microsoft.Extensions.Logging.Abstractions.dll
+/mnt/d/Visual Studio/source/MedicalAgent/MedicalAgent/bin/Debug/net8.0/Microsoft.Extensions.Logging.Configuration.dll
+/mnt/d/Visual Studio/source/MedicalAgent/MedicalAgent/bin/Debug/net8.0/Microsoft.Extensions.Logging.Console.dll
+/mnt/d/Visual Studio/source/MedicalAgent/MedicalAgent/bin/Debug/net8.0/Microsoft.Extensions.Logging.Debug.dll
+/mnt/d/Visual Studio/source/MedicalAgent/MedicalAgent/bin/Debug/net8.0/Microsoft.Extensions.Logging.EventLog.dll
+/mnt/d/Visual Studio/source/MedicalAgent/MedicalAgent/bin/Debug/net8.0/Microsoft.Extensions.Logging.EventSource.dll
+/mnt/d/Visual Studio/source/MedicalAgent/MedicalAgent/bin/Debug/net8.0/Microsoft.Extensions.Options.dll
+/mnt/d/Visual Studio/source/MedicalAgent/MedicalAgent/bin/Debug/net8.0/Microsoft.Extensions.Options.ConfigurationExtensions.dll
+/mnt/d/Visual Studio/source/MedicalAgent/MedicalAgent/bin/Debug/net8.0/Microsoft.Extensions.Primitives.dll
+/mnt/d/Visual Studio/source/MedicalAgent/MedicalAgent/bin/Debug/net8.0/Microsoft.Extensions.VectorData.Abstractions.dll
+/mnt/d/Visual Studio/source/MedicalAgent/MedicalAgent/bin/Debug/net8.0/Microsoft.Identity.Client.dll
+/mnt/d/Visual Studio/source/MedicalAgent/MedicalAgent/bin/Debug/net8.0/Microsoft.Identity.Client.Extensions.Msal.dll
+/mnt/d/Visual Studio/source/MedicalAgent/MedicalAgent/bin/Debug/net8.0/Microsoft.IdentityModel.Abstractions.dll
+/mnt/d/Visual Studio/source/MedicalAgent/MedicalAgent/bin/Debug/net8.0/Microsoft.OpenApi.dll
+/mnt/d/Visual Studio/source/MedicalAgent/MedicalAgent/bin/Debug/net8.0/OpenAI.dll
+/mnt/d/Visual Studio/source/MedicalAgent/MedicalAgent/bin/Debug/net8.0/OpenTelemetry.Api.dll
+/mnt/d/Visual Studio/source/MedicalAgent/MedicalAgent/bin/Debug/net8.0/Swashbuckle.AspNetCore.Swagger.dll
+/mnt/d/Visual Studio/source/MedicalAgent/MedicalAgent/bin/Debug/net8.0/Swashbuckle.AspNetCore.SwaggerGen.dll
+/mnt/d/Visual Studio/source/MedicalAgent/MedicalAgent/bin/Debug/net8.0/Swashbuckle.AspNetCore.SwaggerUI.dll
+/mnt/d/Visual Studio/source/MedicalAgent/MedicalAgent/bin/Debug/net8.0/System.ClientModel.dll
+/mnt/d/Visual Studio/source/MedicalAgent/MedicalAgent/bin/Debug/net8.0/System.Diagnostics.DiagnosticSource.dll
+/mnt/d/Visual Studio/source/MedicalAgent/MedicalAgent/bin/Debug/net8.0/System.Diagnostics.EventLog.dll
+/mnt/d/Visual Studio/source/MedicalAgent/MedicalAgent/bin/Debug/net8.0/System.IO.Pipelines.dll
+/mnt/d/Visual Studio/source/MedicalAgent/MedicalAgent/bin/Debug/net8.0/System.Memory.Data.dll
+/mnt/d/Visual Studio/source/MedicalAgent/MedicalAgent/bin/Debug/net8.0/System.Net.ServerSentEvents.dll
+/mnt/d/Visual Studio/source/MedicalAgent/MedicalAgent/bin/Debug/net8.0/System.Numerics.Tensors.dll
+/mnt/d/Visual Studio/source/MedicalAgent/MedicalAgent/bin/Debug/net8.0/System.Security.Cryptography.ProtectedData.dll
+/mnt/d/Visual Studio/source/MedicalAgent/MedicalAgent/bin/Debug/net8.0/System.Text.Encodings.Web.dll
+/mnt/d/Visual Studio/source/MedicalAgent/MedicalAgent/bin/Debug/net8.0/System.Text.Json.dll
+/mnt/d/Visual Studio/source/MedicalAgent/MedicalAgent/bin/Debug/net8.0/System.Threading.Channels.dll
+/mnt/d/Visual Studio/source/MedicalAgent/MedicalAgent/bin/Debug/net8.0/runtimes/win/lib/net8.0/System.Diagnostics.EventLog.Messages.dll
+/mnt/d/Visual Studio/source/MedicalAgent/MedicalAgent/bin/Debug/net8.0/runtimes/win/lib/net8.0/System.Diagnostics.EventLog.dll
+/mnt/d/Visual Studio/source/MedicalAgent/MedicalAgent/bin/Debug/net8.0/runtimes/win/lib/netstandard2.0/System.Security.Cryptography.ProtectedData.dll
+/mnt/d/Visual Studio/source/MedicalAgent/MedicalAgent/bin/Debug/net8.0/runtimes/browser/lib/net8.0/System.Text.Encodings.Web.dll
+/mnt/d/Visual Studio/source/MedicalAgent/MedicalAgent/obj/Debug/net8.0/MedicalAgent.csproj.AssemblyReference.cache
+/mnt/d/Visual Studio/source/MedicalAgent/MedicalAgent/obj/Debug/net8.0/MedicalAgent.GeneratedMSBuildEditorConfig.editorconfig
+/mnt/d/Visual Studio/source/MedicalAgent/MedicalAgent/obj/Debug/net8.0/MedicalAgent.AssemblyInfoInputs.cache
+/mnt/d/Visual Studio/source/MedicalAgent/MedicalAgent/obj/Debug/net8.0/MedicalAgent.AssemblyInfo.cs
+/mnt/d/Visual Studio/source/MedicalAgent/MedicalAgent/obj/Debug/net8.0/MedicalAgent.csproj.CoreCompileInputs.cache
+/mnt/d/Visual Studio/source/MedicalAgent/MedicalAgent/obj/Debug/net8.0/MedicalAgent.MvcApplicationPartsAssemblyInfo.cs
+/mnt/d/Visual Studio/source/MedicalAgent/MedicalAgent/obj/Debug/net8.0/MedicalAgent.MvcApplicationPartsAssemblyInfo.cache
+/mnt/d/Visual Studio/source/MedicalAgent/MedicalAgent/obj/Debug/net8.0/MedicalAgent.sourcelink.json
+/mnt/d/Visual Studio/source/MedicalAgent/MedicalAgent/obj/Debug/net8.0/staticwebassets.build.json
+/mnt/d/Visual Studio/source/MedicalAgent/MedicalAgent/obj/Debug/net8.0/staticwebassets.development.json
+/mnt/d/Visual Studio/source/MedicalAgent/MedicalAgent/obj/Debug/net8.0/staticwebassets/msbuild.MedicalAgent.Microsoft.AspNetCore.StaticWebAssets.props
+/mnt/d/Visual Studio/source/MedicalAgent/MedicalAgent/obj/Debug/net8.0/staticwebassets/msbuild.build.MedicalAgent.props
+/mnt/d/Visual Studio/source/MedicalAgent/MedicalAgent/obj/Debug/net8.0/staticwebassets/msbuild.buildMultiTargeting.MedicalAgent.props
+/mnt/d/Visual Studio/source/MedicalAgent/MedicalAgent/obj/Debug/net8.0/staticwebassets/msbuild.buildTransitive.MedicalAgent.props
+/mnt/d/Visual Studio/source/MedicalAgent/MedicalAgent/obj/Debug/net8.0/staticwebassets.pack.json
+/mnt/d/Visual Studio/source/MedicalAgent/MedicalAgent/obj/Debug/net8.0/scopedcss/bundle/MedicalAgent.styles.css
+/mnt/d/Visual Studio/source/MedicalAgent/MedicalAgent/obj/Debug/net8.0/MedicalA.DB61B69E.Up2Date
+/mnt/d/Visual Studio/source/MedicalAgent/MedicalAgent/obj/Debug/net8.0/MedicalAgent.dll
+/mnt/d/Visual Studio/source/MedicalAgent/MedicalAgent/obj/Debug/net8.0/refint/MedicalAgent.dll
+/mnt/d/Visual Studio/source/MedicalAgent/MedicalAgent/obj/Debug/net8.0/MedicalAgent.pdb
+/mnt/d/Visual Studio/source/MedicalAgent/MedicalAgent/obj/Debug/net8.0/MedicalAgent.genruntimeconfig.cache
+/mnt/d/Visual Studio/source/MedicalAgent/MedicalAgent/obj/Debug/net8.0/ref/MedicalAgent.dll
+/mnt/f/agentCode/MedicalAgent/MedicalAgent/bin/Debug/net8.0/appsettings.Development.json
+/mnt/f/agentCode/MedicalAgent/MedicalAgent/bin/Debug/net8.0/appsettings.json
+/mnt/f/agentCode/MedicalAgent/MedicalAgent/bin/Debug/net8.0/MedicalAgent
+/mnt/f/agentCode/MedicalAgent/MedicalAgent/bin/Debug/net8.0/MedicalAgent.deps.json
+/mnt/f/agentCode/MedicalAgent/MedicalAgent/bin/Debug/net8.0/MedicalAgent.runtimeconfig.json
+/mnt/f/agentCode/MedicalAgent/MedicalAgent/bin/Debug/net8.0/MedicalAgent.dll
+/mnt/f/agentCode/MedicalAgent/MedicalAgent/bin/Debug/net8.0/MedicalAgent.pdb
+/mnt/f/agentCode/MedicalAgent/MedicalAgent/bin/Debug/net8.0/Azure.AI.OpenAI.dll
+/mnt/f/agentCode/MedicalAgent/MedicalAgent/bin/Debug/net8.0/Azure.Core.dll
+/mnt/f/agentCode/MedicalAgent/MedicalAgent/bin/Debug/net8.0/Azure.Identity.dll
+/mnt/f/agentCode/MedicalAgent/MedicalAgent/bin/Debug/net8.0/Microsoft.Agents.AI.dll
+/mnt/f/agentCode/MedicalAgent/MedicalAgent/bin/Debug/net8.0/Microsoft.Agents.AI.Abstractions.dll
+/mnt/f/agentCode/MedicalAgent/MedicalAgent/bin/Debug/net8.0/Microsoft.Agents.AI.Hosting.dll
+/mnt/f/agentCode/MedicalAgent/MedicalAgent/bin/Debug/net8.0/Microsoft.Agents.AI.OpenAI.dll
+/mnt/f/agentCode/MedicalAgent/MedicalAgent/bin/Debug/net8.0/Microsoft.Agents.AI.Workflows.dll
+/mnt/f/agentCode/MedicalAgent/MedicalAgent/bin/Debug/net8.0/Microsoft.Bcl.AsyncInterfaces.dll
+/mnt/f/agentCode/MedicalAgent/MedicalAgent/bin/Debug/net8.0/Microsoft.Extensions.AI.dll
+/mnt/f/agentCode/MedicalAgent/MedicalAgent/bin/Debug/net8.0/Microsoft.Extensions.AI.Abstractions.dll
+/mnt/f/agentCode/MedicalAgent/MedicalAgent/bin/Debug/net8.0/Microsoft.Extensions.AI.OpenAI.dll
+/mnt/f/agentCode/MedicalAgent/MedicalAgent/bin/Debug/net8.0/Microsoft.Extensions.Caching.Abstractions.dll
+/mnt/f/agentCode/MedicalAgent/MedicalAgent/bin/Debug/net8.0/Microsoft.Extensions.Configuration.dll
+/mnt/f/agentCode/MedicalAgent/MedicalAgent/bin/Debug/net8.0/Microsoft.Extensions.Configuration.Abstractions.dll
+/mnt/f/agentCode/MedicalAgent/MedicalAgent/bin/Debug/net8.0/Microsoft.Extensions.Configuration.Binder.dll
+/mnt/f/agentCode/MedicalAgent/MedicalAgent/bin/Debug/net8.0/Microsoft.Extensions.Configuration.CommandLine.dll
+/mnt/f/agentCode/MedicalAgent/MedicalAgent/bin/Debug/net8.0/Microsoft.Extensions.Configuration.EnvironmentVariables.dll
+/mnt/f/agentCode/MedicalAgent/MedicalAgent/bin/Debug/net8.0/Microsoft.Extensions.Configuration.FileExtensions.dll
+/mnt/f/agentCode/MedicalAgent/MedicalAgent/bin/Debug/net8.0/Microsoft.Extensions.Configuration.Json.dll
+/mnt/f/agentCode/MedicalAgent/MedicalAgent/bin/Debug/net8.0/Microsoft.Extensions.Configuration.UserSecrets.dll
+/mnt/f/agentCode/MedicalAgent/MedicalAgent/bin/Debug/net8.0/Microsoft.Extensions.DependencyInjection.dll
+/mnt/f/agentCode/MedicalAgent/MedicalAgent/bin/Debug/net8.0/Microsoft.Extensions.DependencyInjection.Abstractions.dll
+/mnt/f/agentCode/MedicalAgent/MedicalAgent/bin/Debug/net8.0/Microsoft.Extensions.Diagnostics.dll
+/mnt/f/agentCode/MedicalAgent/MedicalAgent/bin/Debug/net8.0/Microsoft.Extensions.Diagnostics.Abstractions.dll
+/mnt/f/agentCode/MedicalAgent/MedicalAgent/bin/Debug/net8.0/Microsoft.Extensions.FileProviders.Abstractions.dll
+/mnt/f/agentCode/MedicalAgent/MedicalAgent/bin/Debug/net8.0/Microsoft.Extensions.FileProviders.Physical.dll
+/mnt/f/agentCode/MedicalAgent/MedicalAgent/bin/Debug/net8.0/Microsoft.Extensions.FileSystemGlobbing.dll
+/mnt/f/agentCode/MedicalAgent/MedicalAgent/bin/Debug/net8.0/Microsoft.Extensions.Hosting.dll
+/mnt/f/agentCode/MedicalAgent/MedicalAgent/bin/Debug/net8.0/Microsoft.Extensions.Hosting.Abstractions.dll
+/mnt/f/agentCode/MedicalAgent/MedicalAgent/bin/Debug/net8.0/Microsoft.Extensions.Logging.dll
+/mnt/f/agentCode/MedicalAgent/MedicalAgent/bin/Debug/net8.0/Microsoft.Extensions.Logging.Abstractions.dll
+/mnt/f/agentCode/MedicalAgent/MedicalAgent/bin/Debug/net8.0/Microsoft.Extensions.Logging.Configuration.dll
+/mnt/f/agentCode/MedicalAgent/MedicalAgent/bin/Debug/net8.0/Microsoft.Extensions.Logging.Console.dll
+/mnt/f/agentCode/MedicalAgent/MedicalAgent/bin/Debug/net8.0/Microsoft.Extensions.Logging.Debug.dll
+/mnt/f/agentCode/MedicalAgent/MedicalAgent/bin/Debug/net8.0/Microsoft.Extensions.Logging.EventLog.dll
+/mnt/f/agentCode/MedicalAgent/MedicalAgent/bin/Debug/net8.0/Microsoft.Extensions.Logging.EventSource.dll
+/mnt/f/agentCode/MedicalAgent/MedicalAgent/bin/Debug/net8.0/Microsoft.Extensions.Options.dll
+/mnt/f/agentCode/MedicalAgent/MedicalAgent/bin/Debug/net8.0/Microsoft.Extensions.Options.ConfigurationExtensions.dll
+/mnt/f/agentCode/MedicalAgent/MedicalAgent/bin/Debug/net8.0/Microsoft.Extensions.Primitives.dll
+/mnt/f/agentCode/MedicalAgent/MedicalAgent/bin/Debug/net8.0/Microsoft.Extensions.VectorData.Abstractions.dll
+/mnt/f/agentCode/MedicalAgent/MedicalAgent/bin/Debug/net8.0/Microsoft.Identity.Client.dll
+/mnt/f/agentCode/MedicalAgent/MedicalAgent/bin/Debug/net8.0/Microsoft.Identity.Client.Extensions.Msal.dll
+/mnt/f/agentCode/MedicalAgent/MedicalAgent/bin/Debug/net8.0/Microsoft.IdentityModel.Abstractions.dll
+/mnt/f/agentCode/MedicalAgent/MedicalAgent/bin/Debug/net8.0/Microsoft.OpenApi.dll
+/mnt/f/agentCode/MedicalAgent/MedicalAgent/bin/Debug/net8.0/OpenAI.dll
+/mnt/f/agentCode/MedicalAgent/MedicalAgent/bin/Debug/net8.0/OpenTelemetry.Api.dll
+/mnt/f/agentCode/MedicalAgent/MedicalAgent/bin/Debug/net8.0/Swashbuckle.AspNetCore.Swagger.dll
+/mnt/f/agentCode/MedicalAgent/MedicalAgent/bin/Debug/net8.0/Swashbuckle.AspNetCore.SwaggerGen.dll
+/mnt/f/agentCode/MedicalAgent/MedicalAgent/bin/Debug/net8.0/Swashbuckle.AspNetCore.SwaggerUI.dll
+/mnt/f/agentCode/MedicalAgent/MedicalAgent/bin/Debug/net8.0/System.ClientModel.dll
+/mnt/f/agentCode/MedicalAgent/MedicalAgent/bin/Debug/net8.0/System.Diagnostics.DiagnosticSource.dll
+/mnt/f/agentCode/MedicalAgent/MedicalAgent/bin/Debug/net8.0/System.Diagnostics.EventLog.dll
+/mnt/f/agentCode/MedicalAgent/MedicalAgent/bin/Debug/net8.0/System.IO.Pipelines.dll
+/mnt/f/agentCode/MedicalAgent/MedicalAgent/bin/Debug/net8.0/System.Memory.Data.dll
+/mnt/f/agentCode/MedicalAgent/MedicalAgent/bin/Debug/net8.0/System.Net.ServerSentEvents.dll
+/mnt/f/agentCode/MedicalAgent/MedicalAgent/bin/Debug/net8.0/System.Numerics.Tensors.dll
+/mnt/f/agentCode/MedicalAgent/MedicalAgent/bin/Debug/net8.0/System.Security.Cryptography.ProtectedData.dll
+/mnt/f/agentCode/MedicalAgent/MedicalAgent/bin/Debug/net8.0/System.Text.Encodings.Web.dll
+/mnt/f/agentCode/MedicalAgent/MedicalAgent/bin/Debug/net8.0/System.Text.Json.dll
+/mnt/f/agentCode/MedicalAgent/MedicalAgent/bin/Debug/net8.0/System.Threading.Channels.dll
+/mnt/f/agentCode/MedicalAgent/MedicalAgent/bin/Debug/net8.0/runtimes/win/lib/net8.0/System.Diagnostics.EventLog.Messages.dll
+/mnt/f/agentCode/MedicalAgent/MedicalAgent/bin/Debug/net8.0/runtimes/win/lib/net8.0/System.Diagnostics.EventLog.dll
+/mnt/f/agentCode/MedicalAgent/MedicalAgent/bin/Debug/net8.0/runtimes/win/lib/netstandard2.0/System.Security.Cryptography.ProtectedData.dll
+/mnt/f/agentCode/MedicalAgent/MedicalAgent/bin/Debug/net8.0/runtimes/browser/lib/net8.0/System.Text.Encodings.Web.dll
+/mnt/f/agentCode/MedicalAgent/MedicalAgent/obj/Debug/net8.0/MedicalAgent.csproj.AssemblyReference.cache
+/mnt/f/agentCode/MedicalAgent/MedicalAgent/obj/Debug/net8.0/MedicalAgent.GeneratedMSBuildEditorConfig.editorconfig
+/mnt/f/agentCode/MedicalAgent/MedicalAgent/obj/Debug/net8.0/MedicalAgent.AssemblyInfoInputs.cache
+/mnt/f/agentCode/MedicalAgent/MedicalAgent/obj/Debug/net8.0/MedicalAgent.AssemblyInfo.cs
+/mnt/f/agentCode/MedicalAgent/MedicalAgent/obj/Debug/net8.0/MedicalAgent.csproj.CoreCompileInputs.cache
+/mnt/f/agentCode/MedicalAgent/MedicalAgent/obj/Debug/net8.0/MedicalAgent.MvcApplicationPartsAssemblyInfo.cs
+/mnt/f/agentCode/MedicalAgent/MedicalAgent/obj/Debug/net8.0/MedicalAgent.MvcApplicationPartsAssemblyInfo.cache
+/mnt/f/agentCode/MedicalAgent/MedicalAgent/obj/Debug/net8.0/staticwebassets.build.json
+/mnt/f/agentCode/MedicalAgent/MedicalAgent/obj/Debug/net8.0/staticwebassets.development.json
+/mnt/f/agentCode/MedicalAgent/MedicalAgent/obj/Debug/net8.0/staticwebassets/msbuild.MedicalAgent.Microsoft.AspNetCore.StaticWebAssets.props
+/mnt/f/agentCode/MedicalAgent/MedicalAgent/obj/Debug/net8.0/staticwebassets/msbuild.build.MedicalAgent.props
+/mnt/f/agentCode/MedicalAgent/MedicalAgent/obj/Debug/net8.0/staticwebassets/msbuild.buildMultiTargeting.MedicalAgent.props
+/mnt/f/agentCode/MedicalAgent/MedicalAgent/obj/Debug/net8.0/staticwebassets/msbuild.buildTransitive.MedicalAgent.props
+/mnt/f/agentCode/MedicalAgent/MedicalAgent/obj/Debug/net8.0/staticwebassets.pack.json
+/mnt/f/agentCode/MedicalAgent/MedicalAgent/obj/Debug/net8.0/scopedcss/bundle/MedicalAgent.styles.css
+/mnt/f/agentCode/MedicalAgent/MedicalAgent/obj/Debug/net8.0/MedicalA.DB61B69E.Up2Date
+/mnt/f/agentCode/MedicalAgent/MedicalAgent/obj/Debug/net8.0/MedicalAgent.dll
+/mnt/f/agentCode/MedicalAgent/MedicalAgent/obj/Debug/net8.0/refint/MedicalAgent.dll
+/mnt/f/agentCode/MedicalAgent/MedicalAgent/obj/Debug/net8.0/MedicalAgent.pdb
+/mnt/f/agentCode/MedicalAgent/MedicalAgent/obj/Debug/net8.0/MedicalAgent.genruntimeconfig.cache
+/mnt/f/agentCode/MedicalAgent/MedicalAgent/obj/Debug/net8.0/ref/MedicalAgent.dll

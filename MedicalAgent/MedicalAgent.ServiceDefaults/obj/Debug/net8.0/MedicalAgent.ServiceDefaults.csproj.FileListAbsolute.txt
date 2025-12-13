@@ -1,0 +1,13 @@
+/mnt/d/Visual Studio/source/MedicalAgent/MedicalAgent.ServiceDefaults/bin/Debug/net8.0/MedicalAgent.ServiceDefaults.deps.json
+/mnt/d/Visual Studio/source/MedicalAgent/MedicalAgent.ServiceDefaults/bin/Debug/net8.0/MedicalAgent.ServiceDefaults.dll
+/mnt/d/Visual Studio/source/MedicalAgent/MedicalAgent.ServiceDefaults/bin/Debug/net8.0/MedicalAgent.ServiceDefaults.pdb
+/mnt/d/Visual Studio/source/MedicalAgent/MedicalAgent.ServiceDefaults/obj/Debug/net8.0/MedicalAgent.ServiceDefaults.csproj.AssemblyReference.cache
+/mnt/d/Visual Studio/source/MedicalAgent/MedicalAgent.ServiceDefaults/obj/Debug/net8.0/MedicalAgent.ServiceDefaults.GeneratedMSBuildEditorConfig.editorconfig
+/mnt/d/Visual Studio/source/MedicalAgent/MedicalAgent.ServiceDefaults/obj/Debug/net8.0/MedicalAgent.ServiceDefaults.AssemblyInfoInputs.cache
+/mnt/d/Visual Studio/source/MedicalAgent/MedicalAgent.ServiceDefaults/obj/Debug/net8.0/MedicalAgent.ServiceDefaults.AssemblyInfo.cs
+/mnt/d/Visual Studio/source/MedicalAgent/MedicalAgent.ServiceDefaults/obj/Debug/net8.0/MedicalAgent.ServiceDefaults.csproj.CoreCompileInputs.cache
+/mnt/d/Visual Studio/source/MedicalAgent/MedicalAgent.ServiceDefaults/obj/Debug/net8.0/MedicalAgent.ServiceDefaults.sourcelink.json
+/mnt/d/Visual Studio/source/MedicalAgent/MedicalAgent.ServiceDefaults/obj/Debug/net8.0/MedicalAgent.ServiceDefaults.dll
+/mnt/d/Visual Studio/source/MedicalAgent/MedicalAgent.ServiceDefaults/obj/Debug/net8.0/refint/MedicalAgent.ServiceDefaults.dll
+/mnt/d/Visual Studio/source/MedicalAgent/MedicalAgent.ServiceDefaults/obj/Debug/net8.0/MedicalAgent.ServiceDefaults.pdb
+/mnt/d/Visual Studio/source/MedicalAgent/MedicalAgent.ServiceDefaults/obj/Debug/net8.0/ref/MedicalAgent.ServiceDefaults.dll

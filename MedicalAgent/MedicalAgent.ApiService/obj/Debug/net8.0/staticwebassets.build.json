@@ -1,0 +1,11 @@
+{
+  "Version": 1,
+  "Hash": "cGjcxWvGBxW3xjff/PUpftI32PBRSZB3T1Fzl5egcqg=",
+  "Source": "MedicalAgent.ApiService",
+  "BasePath": "_content/MedicalAgent.ApiService",
+  "Mode": "Default",
+  "ManifestType": "Build",
+  "ReferencedProjectsConfiguration": [],
+  "DiscoveryPatterns": [],
+  "Assets": []
+}

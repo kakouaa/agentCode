@@ -1,0 +1,11 @@
+{
+  "Version": 1,
+  "Hash": "HWCv6fC8Zs1wJbh+3wt31pCr9HcPD9EqVYcLweuLLck=",
+  "Source": "MedicalAgent",
+  "BasePath": "_content/MedicalAgent",
+  "Mode": "Default",
+  "ManifestType": "Build",
+  "ReferencedProjectsConfiguration": [],
+  "DiscoveryPatterns": [],
+  "Assets": []
+}

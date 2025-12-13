@@ -1,0 +1,20 @@
+using System.ComponentModel.DataAnnotations;
+
+namespace MedicalAgent.Agents;
+
+public sealed class ChatModelOptions
+{
+    [Required]
+    public string Provider { get; set; } = "Qwen";
+
+    public string? Endpoint { get; set; }
+
+    public string? Deployment { get; set; }
+
+    public string? Model { get; set; }
+
+    public string? ApiKey { get; set; }
+
+    public bool UseAzureAd { get; set; }
+}
+
