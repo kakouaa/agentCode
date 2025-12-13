@@ -24,6 +24,7 @@ public static class ServiceCollectionExtensions
             .Bind(builder.Configuration.GetSection("ClinicalAgent"))
             .ValidateDataAnnotations()
             .Validate(o => o.Model is not null, "ClinicalAgent:Model must be configured.")
+            .Validate(o => IsApiKeyConfiguredForProvider(o.Model), "ClinicalAgent:Model:ApiKey must be configured for the selected provider.")
             .ValidateOnStart();
 
         builder.Services.AddKeyedSingleton<IChatClient>(ClinicalAgentDefaults.ChatClientKey, (sp, _) =>
@@ -45,5 +46,20 @@ public static class ServiceCollectionExtensions
 
         return builder;
     }
-}
 
+    private static bool IsApiKeyConfiguredForProvider(ChatModelOptions options)
+    {
+        if (options is null)
+        {
+            return false;
+        }
+
+        var provider = options.Provider?.Trim().ToLowerInvariant();
+        return provider switch
+        {
+            "qwen" or "dashscope" or "qianwen" => !string.IsNullOrWhiteSpace(options.ApiKey),
+            "openai" => !string.IsNullOrWhiteSpace(options.ApiKey),
+            _ => true
+        };
+    }
+}

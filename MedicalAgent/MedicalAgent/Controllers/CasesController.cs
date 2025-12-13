@@ -22,7 +22,7 @@ public sealed class CasesController : ControllerBase
         return Ok(cases);
     }
 
-    [HttpGet("{caseId:guid}")]
+    [HttpGet("{caseId:guid}", Name = "GetCaseById")]
     public async Task<ActionResult<CaseSummaryResponse>> GetByIdAsync(Guid caseId, CancellationToken cancellationToken)
     {
         var item = await _caseService.GetAsync(caseId, cancellationToken).ConfigureAwait(false);
@@ -40,7 +40,6 @@ public sealed class CasesController : ControllerBase
         }
 
         var created = await _caseService.CreateAsync(request, cancellationToken).ConfigureAwait(false);
-        return CreatedAtAction(nameof(GetByIdAsync), new { caseId = created.Id }, created);
+        return CreatedAtRoute("GetCaseById", new { caseId = created.Id }, created);
     }
 }
-
