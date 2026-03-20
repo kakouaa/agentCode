@@ -1,0 +1,1377 @@
+{
+  "$defs": {
+    "AgentStage": {
+      "enum": [
+        "triage",
+        "diagnosis",
+        "review",
+        "report"
+      ],
+      "title": "AgentStage",
+      "type": "string"
+    },
+    "AgentTraceStep": {
+      "properties": {
+        "stage": {
+          "$ref": "#/$defs/AgentStage"
+        },
+        "model": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Model"
+        },
+        "prompt_version": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Prompt Version"
+        },
+        "started_at": {
+          "format": "date-time",
+          "title": "Started At",
+          "type": "string"
+        },
+        "finished_at": {
+          "format": "date-time",
+          "title": "Finished At",
+          "type": "string"
+        },
+        "input_summary": {
+          "title": "Input Summary",
+          "type": "string"
+        },
+        "output_summary": {
+          "title": "Output Summary",
+          "type": "string"
+        },
+        "confidence": {
+          "anyOf": [
+            {
+              "maximum": 1,
+              "minimum": 0,
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Confidence"
+        },
+        "citations": {
+          "items": {
+            "$ref": "#/$defs/Citation"
+          },
+          "title": "Citations",
+          "type": "array"
+        }
+      },
+      "required": [
+        "stage",
+        "started_at",
+        "finished_at",
+        "input_summary",
+        "output_summary"
+      ],
+      "title": "AgentTraceStep",
+      "type": "object"
+    },
+    "AllergyItem": {
+      "properties": {
+        "allergen": {
+          "title": "Allergen",
+          "type": "string"
+        },
+        "reaction": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Reaction"
+        },
+        "severity": {
+          "$ref": "#/$defs/AllergySeverity",
+          "default": "unknown"
+        },
+        "verified": {
+          "default": false,
+          "title": "Verified",
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "allergen"
+      ],
+      "title": "AllergyItem",
+      "type": "object"
+    },
+    "AllergySeverity": {
+      "enum": [
+        "mild",
+        "moderate",
+        "severe",
+        "unknown"
+      ],
+      "title": "AllergySeverity",
+      "type": "string"
+    },
+    "AssessmentSection": {
+      "properties": {
+        "differential_diagnoses": {
+          "items": {
+            "$ref": "#/$defs/DifferentialDiagnosis"
+          },
+          "title": "Differential Diagnoses",
+          "type": "array"
+        },
+        "most_likely_diagnosis": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Most Likely Diagnosis"
+        },
+        "reasoning_summary": {
+          "title": "Reasoning Summary",
+          "type": "string"
+        },
+        "confidence": {
+          "maximum": 1,
+          "minimum": 0,
+          "title": "Confidence",
+          "type": "number"
+        },
+        "icd10_codes": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Icd10 Codes",
+          "type": "array"
+        },
+        "red_flags": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Red Flags",
+          "type": "array"
+        }
+      },
+      "required": [
+        "reasoning_summary",
+        "confidence"
+      ],
+      "title": "AssessmentSection",
+      "type": "object"
+    },
+    "Citation": {
+      "properties": {
+        "source_id": {
+          "title": "Source Id",
+          "type": "string"
+        },
+        "source_type": {
+          "$ref": "#/$defs/SourceType"
+        },
+        "title": {
+          "title": "Title",
+          "type": "string"
+        },
+        "section": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Section"
+        },
+        "url": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Url"
+        },
+        "published_at": {
+          "anyOf": [
+            {
+              "format": "date",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Published At"
+        },
+        "snippet": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Snippet"
+        },
+        "relevance_score": {
+          "maximum": 1,
+          "minimum": 0,
+          "title": "Relevance Score",
+          "type": "number"
+        }
+      },
+      "required": [
+        "source_id",
+        "source_type",
+        "title",
+        "relevance_score"
+      ],
+      "title": "Citation",
+      "type": "object"
+    },
+    "ContactPerson": {
+      "properties": {
+        "name": {
+          "title": "Name",
+          "type": "string"
+        },
+        "relation": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Relation"
+        },
+        "phone": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Phone"
+        }
+      },
+      "required": [
+        "name"
+      ],
+      "title": "ContactPerson",
+      "type": "object"
+    },
+    "DifferentialDiagnosis": {
+      "properties": {
+        "diagnosis": {
+          "title": "Diagnosis",
+          "type": "string"
+        },
+        "likelihood": {
+          "maximum": 1,
+          "minimum": 0,
+          "title": "Likelihood",
+          "type": "number"
+        },
+        "evidence_for": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Evidence For",
+          "type": "array"
+        },
+        "evidence_against": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Evidence Against",
+          "type": "array"
+        }
+      },
+      "required": [
+        "diagnosis",
+        "likelihood"
+      ],
+      "title": "DifferentialDiagnosis",
+      "type": "object"
+    },
+    "Disposition": {
+      "enum": [
+        "home",
+        "observation",
+        "emergency_transfer",
+        "admission",
+        "specialist_referral"
+      ],
+      "title": "Disposition",
+      "type": "string"
+    },
+    "EncounterInfo": {
+      "properties": {
+        "encounter_id": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Encounter Id"
+        },
+        "visit_type": {
+          "$ref": "#/$defs/VisitType",
+          "default": "outpatient"
+        },
+        "chief_complaint": {
+          "title": "Chief Complaint",
+          "type": "string"
+        },
+        "symptom_onset_at": {
+          "anyOf": [
+            {
+              "format": "date-time",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Symptom Onset At"
+        },
+        "arrived_at": {
+          "format": "date-time",
+          "title": "Arrived At",
+          "type": "string"
+        },
+        "triage_level": {
+          "anyOf": [
+            {
+              "maximum": 5,
+              "minimum": 1,
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Triage Level"
+        },
+        "department": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Department"
+        },
+        "source": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Source"
+        }
+      },
+      "required": [
+        "chief_complaint",
+        "arrived_at"
+      ],
+      "title": "EncounterInfo",
+      "type": "object"
+    },
+    "ExamSection": {
+      "properties": {
+        "vital_signs": {
+          "$ref": "#/$defs/VitalSigns"
+        },
+        "physical_findings": {
+          "items": {
+            "$ref": "#/$defs/PhysicalFinding"
+          },
+          "title": "Physical Findings",
+          "type": "array"
+        }
+      },
+      "required": [
+        "vital_signs"
+      ],
+      "title": "ExamSection",
+      "type": "object"
+    },
+    "FollowUpItem": {
+      "properties": {
+        "action": {
+          "title": "Action",
+          "type": "string"
+        },
+        "timeframe": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Timeframe"
+        },
+        "trigger_condition": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Trigger Condition"
+        }
+      },
+      "required": [
+        "action"
+      ],
+      "title": "FollowUpItem",
+      "type": "object"
+    },
+    "Gender": {
+      "enum": [
+        "male",
+        "female",
+        "other",
+        "unknown"
+      ],
+      "title": "Gender",
+      "type": "string"
+    },
+    "HistorySection": {
+      "properties": {
+        "present_illness_summary": {
+          "title": "Present Illness Summary",
+          "type": "string"
+        },
+        "symptom_items": {
+          "items": {
+            "$ref": "#/$defs/SymptomItem"
+          },
+          "title": "Symptom Items",
+          "type": "array"
+        },
+        "past_medical_history": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Past Medical History",
+          "type": "array"
+        },
+        "surgical_history": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Surgical History",
+          "type": "array"
+        },
+        "family_history": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Family History",
+          "type": "array"
+        },
+        "social_history": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Social History",
+          "type": "array"
+        },
+        "allergy_history": {
+          "items": {
+            "$ref": "#/$defs/AllergyItem"
+          },
+          "title": "Allergy History",
+          "type": "array"
+        },
+        "medication_history": {
+          "items": {
+            "$ref": "#/$defs/MedicationItem"
+          },
+          "title": "Medication History",
+          "type": "array"
+        }
+      },
+      "required": [
+        "present_illness_summary"
+      ],
+      "title": "HistorySection",
+      "type": "object"
+    },
+    "ImagingResult": {
+      "properties": {
+        "modality": {
+          "title": "Modality",
+          "type": "string"
+        },
+        "body_part": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Body Part"
+        },
+        "impression": {
+          "title": "Impression",
+          "type": "string"
+        },
+        "performed_at": {
+          "anyOf": [
+            {
+              "format": "date-time",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Performed At"
+        }
+      },
+      "required": [
+        "modality",
+        "impression"
+      ],
+      "title": "ImagingResult",
+      "type": "object"
+    },
+    "InvestigationSection": {
+      "properties": {
+        "lab_results": {
+          "items": {
+            "$ref": "#/$defs/LabResult"
+          },
+          "title": "Lab Results",
+          "type": "array"
+        },
+        "imaging_results": {
+          "items": {
+            "$ref": "#/$defs/ImagingResult"
+          },
+          "title": "Imaging Results",
+          "type": "array"
+        }
+      },
+      "title": "InvestigationSection",
+      "type": "object"
+    },
+    "LabFlag": {
+      "enum": [
+        "low",
+        "normal",
+        "high",
+        "critical"
+      ],
+      "title": "LabFlag",
+      "type": "string"
+    },
+    "LabResult": {
+      "properties": {
+        "test_name": {
+          "title": "Test Name",
+          "type": "string"
+        },
+        "value": {
+          "title": "Value",
+          "type": "string"
+        },
+        "unit": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Unit"
+        },
+        "reference_range": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Reference Range"
+        },
+        "flag": {
+          "$ref": "#/$defs/LabFlag",
+          "default": "normal"
+        },
+        "sampled_at": {
+          "anyOf": [
+            {
+              "format": "date-time",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Sampled At"
+        }
+      },
+      "required": [
+        "test_name",
+        "value"
+      ],
+      "title": "LabResult",
+      "type": "object"
+    },
+    "MedicationItem": {
+      "properties": {
+        "name": {
+          "title": "Name",
+          "type": "string"
+        },
+        "dose": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Dose"
+        },
+        "route": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Route"
+        },
+        "frequency": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Frequency"
+        },
+        "indication": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Indication"
+        },
+        "last_taken_at": {
+          "anyOf": [
+            {
+              "format": "date-time",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Last Taken At"
+        }
+      },
+      "required": [
+        "name"
+      ],
+      "title": "MedicationItem",
+      "type": "object"
+    },
+    "MedicationRecommendation": {
+      "properties": {
+        "name": {
+          "title": "Name",
+          "type": "string"
+        },
+        "dose": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Dose"
+        },
+        "route": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Route"
+        },
+        "frequency": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Frequency"
+        },
+        "duration": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Duration"
+        },
+        "contraindication_notes": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Contraindication Notes",
+          "type": "array"
+        }
+      },
+      "required": [
+        "name"
+      ],
+      "title": "MedicationRecommendation",
+      "type": "object"
+    },
+    "PatientInfo": {
+      "properties": {
+        "patient_id": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Patient Id"
+        },
+        "full_name": {
+          "title": "Full Name",
+          "type": "string"
+        },
+        "gender": {
+          "$ref": "#/$defs/Gender",
+          "default": "unknown"
+        },
+        "date_of_birth": {
+          "anyOf": [
+            {
+              "format": "date",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Date Of Birth"
+        },
+        "age_years": {
+          "anyOf": [
+            {
+              "maximum": 130,
+              "minimum": 0,
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Age Years"
+        },
+        "phone": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Phone"
+        },
+        "email": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Email"
+        },
+        "address": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Address"
+        },
+        "emergency_contact": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/ContactPerson"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        }
+      },
+      "required": [
+        "full_name"
+      ],
+      "title": "PatientInfo",
+      "type": "object"
+    },
+    "PhysicalFinding": {
+      "properties": {
+        "system": {
+          "title": "System",
+          "type": "string"
+        },
+        "finding": {
+          "title": "Finding",
+          "type": "string"
+        },
+        "value": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Value"
+        },
+        "abnormal": {
+          "default": false,
+          "title": "Abnormal",
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "system",
+        "finding"
+      ],
+      "title": "PhysicalFinding",
+      "type": "object"
+    },
+    "PlanSection": {
+      "properties": {
+        "disposition": {
+          "$ref": "#/$defs/Disposition"
+        },
+        "recommended_tests": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Recommended Tests",
+          "type": "array"
+        },
+        "medications": {
+          "items": {
+            "$ref": "#/$defs/MedicationRecommendation"
+          },
+          "title": "Medications",
+          "type": "array"
+        },
+        "follow_up": {
+          "items": {
+            "$ref": "#/$defs/FollowUpItem"
+          },
+          "title": "Follow Up",
+          "type": "array"
+        },
+        "patient_education": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Patient Education",
+          "type": "array"
+        }
+      },
+      "required": [
+        "disposition"
+      ],
+      "title": "PlanSection",
+      "type": "object"
+    },
+    "ReviewSection": {
+      "properties": {
+        "safety_level": {
+          "$ref": "#/$defs/SafetyLevel",
+          "default": "medium"
+        },
+        "consistency_checks": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Consistency Checks",
+          "type": "array"
+        },
+        "risk_alerts": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Risk Alerts",
+          "type": "array"
+        },
+        "blocked_recommendations": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Blocked Recommendations",
+          "type": "array"
+        },
+        "reviewer_notes": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Reviewer Notes"
+        }
+      },
+      "title": "ReviewSection",
+      "type": "object"
+    },
+    "SafetyLevel": {
+      "enum": [
+        "low",
+        "medium",
+        "high",
+        "critical"
+      ],
+      "title": "SafetyLevel",
+      "type": "string"
+    },
+    "SourceType": {
+      "enum": [
+        "guideline",
+        "drug_label",
+        "journal",
+        "textbook",
+        "local_protocol",
+        "other"
+      ],
+      "title": "SourceType",
+      "type": "string"
+    },
+    "SymptomItem": {
+      "properties": {
+        "name": {
+          "title": "Name",
+          "type": "string"
+        },
+        "onset_at": {
+          "anyOf": [
+            {
+              "format": "date-time",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Onset At"
+        },
+        "duration_hours": {
+          "anyOf": [
+            {
+              "minimum": 0,
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Duration Hours"
+        },
+        "severity_0_to_10": {
+          "anyOf": [
+            {
+              "maximum": 10,
+              "minimum": 0,
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Severity 0 To 10"
+        },
+        "progression": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Progression"
+        },
+        "associated_symptoms": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Associated Symptoms",
+          "type": "array"
+        },
+        "aggravating_factors": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Aggravating Factors",
+          "type": "array"
+        },
+        "relieving_factors": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Relieving Factors",
+          "type": "array"
+        }
+      },
+      "required": [
+        "name"
+      ],
+      "title": "SymptomItem",
+      "type": "object"
+    },
+    "VisitType": {
+      "enum": [
+        "outpatient",
+        "emergency",
+        "inpatient",
+        "telemedicine"
+      ],
+      "title": "VisitType",
+      "type": "string"
+    },
+    "VitalSigns": {
+      "properties": {
+        "temperature_c": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Temperature C"
+        },
+        "heart_rate_bpm": {
+          "anyOf": [
+            {
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Heart Rate Bpm"
+        },
+        "respiratory_rate_bpm": {
+          "anyOf": [
+            {
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Respiratory Rate Bpm"
+        },
+        "systolic_bp_mmhg": {
+          "anyOf": [
+            {
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Systolic Bp Mmhg"
+        },
+        "diastolic_bp_mmhg": {
+          "anyOf": [
+            {
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Diastolic Bp Mmhg"
+        },
+        "spo2_percent": {
+          "anyOf": [
+            {
+              "maximum": 100,
+              "minimum": 0,
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Spo2 Percent"
+        },
+        "weight_kg": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Weight Kg"
+        },
+        "height_cm": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Height Cm"
+        }
+      },
+      "title": "VitalSigns",
+      "type": "object"
+    }
+  },
+  "properties": {
+    "schema_version": {
+      "default": "1.0.0",
+      "title": "Schema Version",
+      "type": "string"
+    },
+    "record_id": {
+      "title": "Record Id",
+      "type": "string"
+    },
+    "case_id": {
+      "anyOf": [
+        {
+          "type": "integer"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Case Id"
+    },
+    "language": {
+      "default": "zh-CN",
+      "title": "Language",
+      "type": "string"
+    },
+    "created_at": {
+      "format": "date-time",
+      "title": "Created At",
+      "type": "string"
+    },
+    "updated_at": {
+      "format": "date-time",
+      "title": "Updated At",
+      "type": "string"
+    },
+    "patient": {
+      "$ref": "#/$defs/PatientInfo"
+    },
+    "encounter": {
+      "$ref": "#/$defs/EncounterInfo"
+    },
+    "history": {
+      "$ref": "#/$defs/HistorySection"
+    },
+    "exam": {
+      "$ref": "#/$defs/ExamSection"
+    },
+    "investigations": {
+      "$ref": "#/$defs/InvestigationSection"
+    },
+    "assessment": {
+      "$ref": "#/$defs/AssessmentSection"
+    },
+    "review": {
+      "$ref": "#/$defs/ReviewSection"
+    },
+    "plan": {
+      "$ref": "#/$defs/PlanSection"
+    },
+    "citations": {
+      "items": {
+        "$ref": "#/$defs/Citation"
+      },
+      "title": "Citations",
+      "type": "array"
+    },
+    "agent_trace": {
+      "items": {
+        "$ref": "#/$defs/AgentTraceStep"
+      },
+      "title": "Agent Trace",
+      "type": "array"
+    },
+    "disclaimer": {
+      "default": "For clinical decision support only. Final diagnosis must be made by a licensed clinician.",
+      "title": "Disclaimer",
+      "type": "string"
+    }
+  },
+  "required": [
+    "record_id",
+    "created_at",
+    "updated_at",
+    "patient",
+    "encounter",
+    "history",
+    "exam",
+    "investigations",
+    "assessment",
+    "review",
+    "plan"
+  ],
+  "title": "StructuredMedicalRecord",
+  "type": "object"
+}
