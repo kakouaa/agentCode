@@ -3,11 +3,10 @@
 ## 1. Scope
 This document defines:
 - RESTful API contracts between frontend, orchestration service, and agent modules.
-- Unified request/response/error formats.
+- Implemented prototype endpoints and status codes.
 - Unified structured patient medical record JSON standard.
 
-Recommended API prefix: `/api/v1`  
-Current prototype endpoints can be mapped 1:1 to this prefix.
+Current prototype endpoints are exposed directly without a global prefix.
 
 ## 2. Common Conventions
 
@@ -22,16 +21,14 @@ Current prototype endpoints can be mapped 1:1 to this prefix.
 - IDs: lowercase snake/camel strings or UUID
 - Pagination: `page` (1-based), `page_size` (default 20, max 100)
 
-### 2.3 Success Response Envelope
+### 2.3 Success Response
+Success payloads return endpoint-specific models directly (no global envelope).
+
 ```json
 {
-  "success": true,
-  "meta": {
-    "request_id": "ad6b3c56-9ec3-4ce0-b7fc-3ca0f40803d9",
-    "timestamp": "2026-03-18T07:30:00Z"
-  },
-  "data": {},
-  "error": null
+  "id": 1,
+  "title": "Respiratory consultation",
+  "description": "Initial online visit"
 }
 ```
 
@@ -48,7 +45,7 @@ Current prototype endpoints can be mapped 1:1 to this prefix.
     "code": "VALIDATION_ERROR",
     "message": "Request validation failed",
     "details": {
-      "path": "/api/v1/triage"
+      "path": "/agents/triage/run"
     },
     "field_violations": [
       {
@@ -76,7 +73,7 @@ Current prototype endpoints can be mapped 1:1 to this prefix.
 
 ## 3.1 Case and Session Module
 
-### POST `/api/v1/cases`
+### POST `/cases`
 Create a diagnostic case.
 
 Request:
@@ -96,14 +93,14 @@ Response `201`:
 }
 ```
 
-### GET `/api/v1/cases/{case_id}`
+### GET `/cases/{case_id}`
 Path params:
 - `case_id` integer
 
 Response `200`: case object  
 Response `404`: `NOT_FOUND`
 
-### POST `/api/v1/cases/{case_id}/messages`
+### POST `/cases/{case_id}/messages`
 Append dialogue message.
 
 Request:
@@ -124,9 +121,32 @@ Response `201`:
 }
 ```
 
+### GET `/cases`
+List cases.
+
+Response `200`: case list
+
+### PUT `/cases/{case_id}`
+Update a case.
+
+Response `200`: updated case  
+Response `404`: `NOT_FOUND`
+
+### DELETE `/cases/{case_id}`
+Delete a case.
+
+Response `200`: `{"deleted": true}`  
+Response `404`: `NOT_FOUND`
+
+### GET `/cases/{case_id}/messages`
+List messages of a case.
+
+Response `200`: message list  
+Response `404`: `NOT_FOUND`
+
 ## 3.2 Triage Agent Module
 
-### POST `/api/v1/triage`
+### POST `/agents/triage/run`
 Convert free text to structured intake.
 
 Request params:
@@ -144,107 +164,114 @@ Request:
 ```
 
 Response `200` data:
-- `chief_complaint`
-- `symptom_items[]`
-- `triage_level`
-- `missing_questions[]`
+- `case_id`
+- `consultation_record_id`
+- `medical_record_id`
+- `agent_execution_log_id`
+- `triage`
+
+### GET `/agents/triage/{case_id}/latest`
+Get latest triage result for a case.
+
+Response `200`: triage run response  
+Response `404`: `NOT_FOUND`
 
 ## 3.3 Diagnosis Agent Module
 
-### POST `/api/v1/diagnosis`
+### POST `/agents/diagnosis/run`
 Generate differential diagnosis and evidence.
 
 Request params:
 - `case_id` integer, required
-- `triage_result` object, required
-- `rag_context[]` object, optional
+- `patient_input` string, required
+- `language` string, optional
 
 Response `200` data:
-- `differential_diagnoses[]`
-- `most_likely_diagnosis`
-- `reasoning_summary`
-- `confidence` (0-1)
-- `icd10_codes[]`
+- `case_id`
+- `diagnosis_result_id`
+- `consultation_record_id`
+- `agent_execution_log_id`
+- `diagnosis`
+
+### GET `/agents/diagnosis/{case_id}/latest`
+Get latest diagnosis result for a case.
+
+Response `200`: diagnosis run response  
+Response `404`: `NOT_FOUND`
 
 ## 3.4 Safety Review Agent Module
 
-### POST `/api/v1/review`
+### POST `/agents/review/run`
 Perform safety, consistency, and risk checks.
 
 Request params:
 - `case_id` integer, required
-- `diagnosis_result` object, required
-- `patient_constraints` object, optional
+- `review_input` string, required
+- `language` string, optional
 
 Response `200` data:
-- `safety_level` (`low|medium|high|critical`)
-- `consistency_checks[]`
-- `risk_alerts[]`
-- `blocked_recommendations[]`
+- `case_id`
+- `diagnosis_result_id`
+- `consultation_record_id`
+- `agent_execution_log_id`
+- `review`
+
+### GET `/agents/review/{case_id}/latest`
+Get latest review result for a case.
+
+Response `200`: review run response  
+Response `404`: `NOT_FOUND`
 
 ## 3.5 Report Agent Module
 
-### POST `/api/v1/report`
+### POST `/agents/report/run`
 Generate normalized structured report.
 
 Request params:
 - `case_id` integer, required
-- `triage_result` object, required
-- `diagnosis_result` object, required
-- `review_result` object, required
+- `report_input` string, required
+- `language` string, optional
 
 Response `200` data:
-- `record` (`StructuredMedicalRecord`)
-- `summary_markdown`
-- `report_version`
+- `case_id`
+- `diagnosis_result_id`
+- `medical_record_id`
+- `consultation_record_id`
+- `agent_execution_log_id`
+- `report`
 
-## 3.6 RAG Retrieval Module
+### GET `/agents/report/{case_id}/latest`
+Get latest report result for a case.
 
-### POST `/api/v1/rag/retrieve`
-Retrieve medical evidence snippets.
+Response `200`: report run response  
+Response `404`: `NOT_FOUND`
 
-Request params:
-- `query` string, required
-- `top_k` integer, optional (default 5, max 20)
-- `filters` object, optional (`source_type`, `department`, `language`)
+## 3.6 Orchestration Module
 
-Response `200` data:
-- `chunks[]`: `{source_id, title, section, snippet, score, source_type, published_at}`
-
-### POST `/api/v1/rag/index`
-Upsert documents to vector index.
-
-Request params:
-- `documents[]`, required
-- `embedding_model`, optional
-- `namespace`, optional
-
-Response `202` data:
-- `job_id`
-- `accepted_count`
-
-## 3.7 Orchestration Module
-
-### POST `/api/v1/cases/{case_id}/runs`
-Asynchronously run full multi-agent pipeline.
+### POST `/cases/{case_id}/runs`
+Asynchronously run full pipeline.
 
 Request params:
 - `note` string, optional
-- `mode` string, optional (`full|triage_only|diagnosis_only`)
 
-Response `202`:
+Response `202` data:
 ```json
 {
-  "run_id": "73c3536d-8d95-4bea-9279-ef8b32e29c40"
+  "run_id": "123"
 }
 ```
 
-### GET `/api/v1/cases/{case_id}/runs/{run_id}`
+### GET `/cases/{case_id}/runs/{run_id}`
 Response data:
 - `status` (`queued|running|succeeded|failed`)
 - `created_at`, `finished_at`
 - `output` (when succeeded)
 - `error` (when failed)
+
+### GET `/cases/{case_id}/runs`
+List all run summaries for a case.
+
+Response `200`: run summary list
 
 ## 4. Structured Medical Record JSON Standard
 
@@ -295,4 +322,3 @@ Runtime example endpoint: `GET /standards/patient-record/example`
   - Add optional fields
   - Add non-breaking enum values
 - Breaking changes require `schema_version` and API major version bump
-

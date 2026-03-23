@@ -12,6 +12,7 @@ from ..models import (
     ConversationSessionModel,
     DiagnosisResultModel,
 )
+from .structured_report_repository import extract_diagnosis_payload
 from ..schemas import DiagnosisResponse, DiagnosisRunResponse
 
 
@@ -118,7 +119,10 @@ class DiagnosisRepository:
             structured_report = diagnosis_row.structured_report
             if structured_report is None:
                 return None
-            diagnosis = DiagnosisResponse.model_validate(structured_report)
+            diagnosis_payload = extract_diagnosis_payload(structured_report)
+            if diagnosis_payload is None:
+                return None
+            diagnosis = DiagnosisResponse.model_validate(diagnosis_payload)
 
             consultation_row = (
                 session.execute(

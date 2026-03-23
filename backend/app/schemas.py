@@ -1,6 +1,6 @@
 from datetime import datetime
 from enum import Enum
-from typing import Optional
+from typing import Any, Optional
 
 from pydantic import BaseModel, Field
 
@@ -152,4 +152,66 @@ class DiagnosisRunResponse(BaseModel):
     consultation_record_id: int
     agent_execution_log_id: int
     diagnosis: DiagnosisResponse
+    created_at: datetime
+
+
+class ReviewRequest(BaseModel):
+    case_id: int
+    review_input: str = Field(min_length=1, description="Review requirement or focus from user.")
+    language: str = "zh-CN"
+
+
+class ReviewResult(BaseModel):
+    risk_level: str = Field(description="low|medium|high|emergency")
+    logic_consistency: str = Field(description="pass|warn|fail")
+    safety_flags: list[str] = Field(default_factory=list)
+    hallucination_flags: list[str] = Field(default_factory=list)
+    review_comments: str
+    revised_advice: str
+
+
+class ReviewResponse(BaseModel):
+    framework: str
+    agent_name: str
+    result: ReviewResult
+
+
+class ReviewRunResponse(BaseModel):
+    case_id: int
+    diagnosis_result_id: int
+    consultation_record_id: int
+    agent_execution_log_id: int
+    review: ReviewResponse
+    created_at: datetime
+
+
+class ReportRequest(BaseModel):
+    case_id: int
+    report_input: str = Field(min_length=1, description="Report generation requirement from user.")
+    language: str = "zh-CN"
+
+
+class ReportResult(BaseModel):
+    summary: str
+    key_findings: list[str] = Field(default_factory=list)
+    risk_alerts: list[str] = Field(default_factory=list)
+    recommended_plan: list[str] = Field(default_factory=list)
+    follow_up: str
+    markdown_report: str
+    structured_record: dict[str, Any] = Field(default_factory=dict)
+
+
+class ReportResponse(BaseModel):
+    framework: str
+    agent_name: str
+    result: ReportResult
+
+
+class ReportRunResponse(BaseModel):
+    case_id: int
+    diagnosis_result_id: int
+    medical_record_id: int
+    consultation_record_id: int
+    agent_execution_log_id: int
+    report: ReportResponse
     created_at: datetime

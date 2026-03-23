@@ -4,6 +4,12 @@
     "${workspaceFolder}/backend"
   ],
   "python.terminal.activateEnvironment": true,
-  "git.ignoreLimitWarning": true
+  "git.ignoreLimitWarning": true,
+  "git.enabled": true,
+  "git.autoRepositoryDetection": true,
+  "git.openRepositoryInParentFolders": "always",
+  "git.decorations.enabled": true,
+  "explorer.decorations.badges": true,
+  "explorer.decorations.colors": true,
+  "scm.alwaysShowRepositories": true
 }
-

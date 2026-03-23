@@ -17,10 +17,17 @@ from .schemas import (
     RunCreated,
     RunRecord,
     RunSummary,
+    ReportRequest,
+    ReportRunResponse,
+    ReviewRequest,
+    ReviewRunResponse,
     TriageRequest,
     TriageRunResponse,
 )
 from .services.diagnosis_service import DiagnosisService
+from .services.report_service import ReportService
+from .services.review_service import ReviewService
+from .services.run_service import RunService
 from .services.triage_service import TriageService
 from .store import store
 
@@ -39,7 +46,29 @@ def get_diagnosis_service() -> DiagnosisService:
     )
 
 
-@router.post("/cases", response_model=Case)
+def get_review_service() -> ReviewService:
+    return ReviewService(
+        review_model_repository=None,
+        review_repository=None,
+        diagnosis_repository=None,
+    )
+
+
+def get_report_service() -> ReportService:
+    return ReportService(
+        report_model_repository=None,
+        report_repository=None,
+        triage_repository=None,
+        diagnosis_repository=None,
+        review_repository=None,
+    )
+
+
+def get_run_service() -> RunService:
+    return RunService(case_store=store)
+
+
+@router.post("/cases", response_model=Case, status_code=201)
 def create_case(payload: CaseCreate) -> Case:
     return store.create_case(payload)
 
@@ -73,7 +102,7 @@ def delete_case(case_id: int) -> dict[str, bool]:
     return {"deleted": True}
 
 
-@router.post("/cases/{case_id}/messages", response_model=Message)
+@router.post("/cases/{case_id}/messages", response_model=Message, status_code=201)
 def add_message(case_id: int, payload: MessageCreate) -> Message:
     message = store.add_message(case_id, payload)
     if not message:
@@ -89,32 +118,21 @@ def list_messages(case_id: int) -> list[Message]:
     return messages
 
 
-@router.post("/cases/{case_id}/runs", response_model=RunCreated)
+@router.post("/cases/{case_id}/runs", response_model=RunCreated, status_code=202)
 def create_run(
     case_id: int,
     background_tasks: BackgroundTasks,
     payload: Optional[RunCreateRequest] = None,
 ) -> RunCreated:
-    record = store.create_run(case_id)
-    if not record:
+    service = get_run_service()
+    result = service.create_run(
+        case_id=case_id,
+        background_tasks=background_tasks,
+        payload=payload,
+    )
+    if result is None:
         raise HTTPException(status_code=404, detail="Case not found")
-
-    def _execute_run(case_id_: int, run_id_: str) -> None:
-        # Best-effort state machine; in-memory store for now.
-        if not store.mark_run_running(case_id_, run_id_):
-            return
-        try:
-            output = store.run_once(case_id_)
-            if output is None:
-                store.mark_run_failed(case_id_, run_id_, "Case not found")
-                return
-            store.mark_run_succeeded(case_id_, run_id_, output)
-        except Exception as exc:
-            store.mark_run_failed(case_id_, run_id_, str(exc))
-
-    # `payload` is currently unused; keeping it for forward compatibility.
-    background_tasks.add_task(_execute_run, case_id, record.run_id)
-    return RunCreated(run_id=record.run_id)
+    return result
 
 
 @router.get("/cases/{case_id}/runs/{run_id}", response_model=RunRecord)
@@ -159,7 +177,7 @@ def get_error_format_example() -> ApiEnvelope:
         error=ApiError(
             code="VALIDATION_ERROR",
             message="Request body validation failed",
-            details={"path": "/api/v1/triage"},
+            details={"path": "/agents/triage/run"},
             field_violations=[
                 ApiFieldViolation(
                     field="patient.age_years",
@@ -209,4 +227,44 @@ def get_latest_diagnosis_result(case_id: int) -> DiagnosisRunResponse:
     result = service.get_latest_result(case_id)
     if result is None:
         raise HTTPException(status_code=404, detail=f"No diagnosis result for case {case_id}")
+    return result
+
+
+@router.post("/agents/review/run", response_model=ReviewRunResponse)
+async def run_review_agent(payload: ReviewRequest) -> ReviewRunResponse:
+    # 路由层仅负责参数接收与状态码映射，不处理审核业务细节。
+    service = get_review_service()
+    result = await service.run(payload)
+    if result is None:
+        raise HTTPException(status_code=404, detail=f"Case {payload.case_id} not found")
+    return result
+
+
+@router.get("/agents/review/{case_id}/latest", response_model=ReviewRunResponse)
+def get_latest_review_result(case_id: int) -> ReviewRunResponse:
+    # 查询指定会话最近一次审核结果。
+    service = get_review_service()
+    result = service.get_latest_result(case_id)
+    if result is None:
+        raise HTTPException(status_code=404, detail=f"No review result for case {case_id}")
+    return result
+
+
+@router.post("/agents/report/run", response_model=ReportRunResponse)
+async def run_report_agent(payload: ReportRequest) -> ReportRunResponse:
+    # 路由层仅负责参数接收与状态码映射，不处理报告业务细节。
+    service = get_report_service()
+    result = await service.run(payload)
+    if result is None:
+        raise HTTPException(status_code=404, detail=f"Case {payload.case_id} not found")
+    return result
+
+
+@router.get("/agents/report/{case_id}/latest", response_model=ReportRunResponse)
+def get_latest_report_result(case_id: int) -> ReportRunResponse:
+    # 查询指定会话最近一次报告结果。
+    service = get_report_service()
+    result = service.get_latest_result(case_id)
+    if result is None:
+        raise HTTPException(status_code=404, detail=f"No report result for case {case_id}")
     return result
