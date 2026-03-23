@@ -138,38 +138,49 @@ def _ensure_default_user_id() -> int:
         return int(user.id)
 
 
+def _load_case_by_scope(
+    *,
+    session,
+    case_id: int,
+    user_id: Optional[int] = None,
+) -> Optional[ConversationSessionModel]:
+    """按 case_id 查询会话，并可选校验归属用户。"""
+    row = session.get(ConversationSessionModel, case_id)
+    if row is None:
+        return None
+    if user_id is not None and int(row.user_id) != user_id:
+        return None
+    return row
+
+
 class CaseStore:
     """SQLAlchemy store mapped to medicalagent.sql tables."""
 
-    def list_cases(self) -> List[Case]:
+    def list_cases(self, user_id: Optional[int] = None) -> List[Case]:
         with SessionLocal() as session:
-            rows = (
-                session.execute(
-                    select(ConversationSessionModel).order_by(ConversationSessionModel.id)
-                )
-                .scalars()
-                .all()
-            )
+            statement = select(ConversationSessionModel)
+            if user_id is not None:
+                statement = statement.where(ConversationSessionModel.user_id == user_id)
+            rows = session.execute(statement.order_by(ConversationSessionModel.id)).scalars().all()
             return [_to_case(row) for row in rows]
 
-    def create_case(self, payload: CaseCreate) -> Case:
+    def create_case(self, payload: CaseCreate, user_id: Optional[int] = None) -> Case:
         with SessionLocal() as session:
             data = _payload_to_dict(payload)
-            requested_user_id = data.get("user_id")
-            user_id: Optional[int] = None
-
-            if isinstance(requested_user_id, int):
-                user_exists = session.get(SysUserModel, requested_user_id)
-                if user_exists is not None:
-                    user_id = int(user_exists.id)
-
-            if user_id is None:
-                user_id = _ensure_default_user_id()
+            target_user_id = user_id
+            if target_user_id is None:
+                requested_user_id = data.get("user_id")
+                if isinstance(requested_user_id, int):
+                    user_exists = session.get(SysUserModel, requested_user_id)
+                    if user_exists is not None:
+                        target_user_id = int(user_exists.id)
+            if target_user_id is None:
+                target_user_id = _ensure_default_user_id()
 
             session_no = f"S{uuid4().hex[:24]}"
             row = ConversationSessionModel(
                 session_no=session_no,
-                user_id=user_id,
+                user_id=target_user_id,
                 title=data["title"],
                 chief_complaint=data.get("description"),
                 context_summary=data.get("description"),
@@ -182,16 +193,21 @@ class CaseStore:
             session.refresh(row)
             return _to_case(row)
 
-    def get_case(self, case_id: int) -> Optional[Case]:
+    def get_case(self, case_id: int, user_id: Optional[int] = None) -> Optional[Case]:
         with SessionLocal() as session:
-            row = session.get(ConversationSessionModel, case_id)
+            row = _load_case_by_scope(session=session, case_id=case_id, user_id=user_id)
             if row is None:
                 return None
             return _to_case(row)
 
-    def update_case(self, case_id: int, payload: CaseCreate) -> Optional[Case]:
+    def update_case(
+        self,
+        case_id: int,
+        payload: CaseCreate,
+        user_id: Optional[int] = None,
+    ) -> Optional[Case]:
         with SessionLocal() as session:
-            row = session.get(ConversationSessionModel, case_id)
+            row = _load_case_by_scope(session=session, case_id=case_id, user_id=user_id)
             if row is None:
                 return None
 
@@ -204,18 +220,23 @@ class CaseStore:
             session.refresh(row)
             return _to_case(row)
 
-    def delete_case(self, case_id: int) -> bool:
+    def delete_case(self, case_id: int, user_id: Optional[int] = None) -> bool:
         with SessionLocal() as session:
-            row = session.get(ConversationSessionModel, case_id)
+            row = _load_case_by_scope(session=session, case_id=case_id, user_id=user_id)
             if row is None:
                 return False
             session.delete(row)
             session.commit()
             return True
 
-    def add_message(self, case_id: int, payload: MessageCreate) -> Optional[Message]:
+    def add_message(
+        self,
+        case_id: int,
+        payload: MessageCreate,
+        user_id: Optional[int] = None,
+    ) -> Optional[Message]:
         with SessionLocal() as session:
-            session_row = session.get(ConversationSessionModel, case_id)
+            session_row = _load_case_by_scope(session=session, case_id=case_id, user_id=user_id)
             if session_row is None:
                 return None
 
@@ -252,9 +273,9 @@ class CaseStore:
             session.refresh(row)
             return _to_message(row)
 
-    def list_messages(self, case_id: int) -> Optional[List[Message]]:
+    def list_messages(self, case_id: int, user_id: Optional[int] = None) -> Optional[List[Message]]:
         with SessionLocal() as session:
-            session_row = session.get(ConversationSessionModel, case_id)
+            session_row = _load_case_by_scope(session=session, case_id=case_id, user_id=user_id)
             if session_row is None:
                 return None
 
@@ -272,9 +293,9 @@ class CaseStore:
             )
             return [_to_message(row) for row in rows]
 
-    def run_once(self, case_id: int) -> Optional[RunResult]:
+    def run_once(self, case_id: int, user_id: Optional[int] = None) -> Optional[RunResult]:
         with SessionLocal() as session:
-            session_row = session.get(ConversationSessionModel, case_id)
+            session_row = _load_case_by_scope(session=session, case_id=case_id, user_id=user_id)
             if session_row is None:
                 return None
 
@@ -286,9 +307,9 @@ class CaseStore:
             disclaimer="Placeholder output for demo purposes; not medical advice.",
         )
 
-    def create_run(self, case_id: int) -> Optional[RunRecord]:
+    def create_run(self, case_id: int, user_id: Optional[int] = None) -> Optional[RunRecord]:
         with SessionLocal() as session:
-            session_row = session.get(ConversationSessionModel, case_id)
+            session_row = _load_case_by_scope(session=session, case_id=case_id, user_id=user_id)
             if session_row is None:
                 return None
 
@@ -307,13 +328,13 @@ class CaseStore:
             session.refresh(row)
             return _to_run_record(row)
 
-    def get_run(self, case_id: int, run_id: str) -> Optional[RunRecord]:
+    def get_run(self, case_id: int, run_id: str, user_id: Optional[int] = None) -> Optional[RunRecord]:
         if not run_id.isdigit():
             return None
         run_pk = int(run_id)
 
         with SessionLocal() as session:
-            session_row = session.get(ConversationSessionModel, case_id)
+            session_row = _load_case_by_scope(session=session, case_id=case_id, user_id=user_id)
             if session_row is None:
                 return None
 
@@ -322,9 +343,9 @@ class CaseStore:
                 return None
             return _to_run_record(row)
 
-    def list_runs(self, case_id: int) -> Optional[List[RunSummary]]:
+    def list_runs(self, case_id: int, user_id: Optional[int] = None) -> Optional[List[RunSummary]]:
         with SessionLocal() as session:
-            session_row = session.get(ConversationSessionModel, case_id)
+            session_row = _load_case_by_scope(session=session, case_id=case_id, user_id=user_id)
             if session_row is None:
                 return None
 
@@ -399,4 +420,3 @@ class CaseStore:
 
 
 store = CaseStore()
-

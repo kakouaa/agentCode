@@ -20,12 +20,13 @@ class RunService:
         self,
         *,
         case_id: int,
+        user_id: int,
         background_tasks: BackgroundTasks,
         payload: Optional[RunCreateRequest] = None,
     ) -> Optional[RunCreated]:
         """创建运行记录并投递后台执行任务。"""
         _ = payload
-        record = self._case_store.create_run(case_id)
+        record = self._case_store.create_run(case_id, user_id=user_id)
         if record is None:
             return None
 

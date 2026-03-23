@@ -41,7 +41,26 @@ CREATE TABLE sys_user (
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COMMENT='用户表';
 
 -- ============================================================
--- 2. 会话记录表
+-- 2. Access Token 表
+-- ============================================================
+DROP TABLE IF EXISTS user_access_token;
+CREATE TABLE user_access_token (
+    id BIGINT PRIMARY KEY AUTO_INCREMENT COMMENT 'Token 记录主键',
+    user_id BIGINT NOT NULL COMMENT '用户ID',
+    jti VARCHAR(64) NOT NULL UNIQUE COMMENT 'JWT 唯一标识',
+    token_type VARCHAR(20) NOT NULL DEFAULT 'access' COMMENT 'Token 类型',
+    expires_at DATETIME NOT NULL COMMENT 'Token 过期时间',
+    revoked_at DATETIME DEFAULT NULL COMMENT 'Token 注销时间',
+    created_at DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP COMMENT '创建时间',
+    CONSTRAINT fk_token_user FOREIGN KEY (user_id) REFERENCES sys_user(id),
+    INDEX idx_token_user_id (user_id),
+    INDEX idx_token_jti (jti),
+    INDEX idx_token_expires_at (expires_at),
+    INDEX idx_token_revoked_at (revoked_at)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COMMENT='用户 Access Token 表';
+
+-- ============================================================
+-- 3. 会话记录表
 -- ============================================================
 DROP TABLE IF EXISTS conversation_session;
 CREATE TABLE conversation_session (
@@ -64,7 +83,7 @@ CREATE TABLE conversation_session (
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COMMENT='会话记录表';
 
 -- ============================================================
--- 3. 问诊记录表
+-- 4. 问诊记录表
 -- ============================================================
 DROP TABLE IF EXISTS consultation_record;
 CREATE TABLE consultation_record (
@@ -87,7 +106,7 @@ CREATE TABLE consultation_record (
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COMMENT='问诊记录表';
 
 -- ============================================================
--- 4. 诊断结果表
+-- 5. 诊断结果表
 -- ============================================================
 DROP TABLE IF EXISTS diagnosis_result;
 CREATE TABLE diagnosis_result (
@@ -112,7 +131,7 @@ CREATE TABLE diagnosis_result (
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COMMENT='诊断结果表';
 
 -- ============================================================
--- 5. 患者结构化病历表
+-- 6. 患者结构化病历表
 -- ============================================================
 DROP TABLE IF EXISTS structured_medical_record;
 CREATE TABLE structured_medical_record (
@@ -143,7 +162,49 @@ CREATE TABLE structured_medical_record (
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COMMENT='患者结构化病历表';
 
 -- ============================================================
--- 6. 知识库文档表
+-- 7. 审核结果表
+-- ============================================================
+DROP TABLE IF EXISTS review_result;
+CREATE TABLE review_result (
+    id BIGINT PRIMARY KEY AUTO_INCREMENT COMMENT '审核结果主键',
+    session_id BIGINT NOT NULL COMMENT '会话ID',
+    risk_level VARCHAR(20) DEFAULT NULL COMMENT '风险等级：low/medium/high/emergency',
+    logic_consistency VARCHAR(20) DEFAULT NULL COMMENT '逻辑一致性：pass/warn/fail',
+    safety_flags JSON DEFAULT NULL COMMENT '安全告警列表',
+    hallucination_flags JSON DEFAULT NULL COMMENT '幻觉告警列表',
+    review_comments TEXT DEFAULT NULL COMMENT '审核意见',
+    revised_advice TEXT DEFAULT NULL COMMENT '修订建议',
+    structured_payload JSON DEFAULT NULL COMMENT '完整结构化审核载荷',
+    created_at DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP COMMENT '创建时间',
+    updated_at DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP COMMENT '更新时间',
+    CONSTRAINT fk_review_result_session FOREIGN KEY (session_id) REFERENCES conversation_session(id),
+    INDEX idx_review_result_session_id (session_id),
+    INDEX idx_review_result_risk_level (risk_level)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COMMENT='审核结果表';
+
+-- ============================================================
+-- 8. 报告结果表
+-- ============================================================
+DROP TABLE IF EXISTS report_result;
+CREATE TABLE report_result (
+    id BIGINT PRIMARY KEY AUTO_INCREMENT COMMENT '报告结果主键',
+    session_id BIGINT NOT NULL COMMENT '会话ID',
+    summary TEXT DEFAULT NULL COMMENT '报告摘要',
+    key_findings JSON DEFAULT NULL COMMENT '关键发现',
+    risk_alerts JSON DEFAULT NULL COMMENT '风险告警',
+    recommended_plan JSON DEFAULT NULL COMMENT '建议方案',
+    follow_up TEXT DEFAULT NULL COMMENT '随访建议',
+    markdown_report LONGTEXT DEFAULT NULL COMMENT 'Markdown报告',
+    structured_record JSON DEFAULT NULL COMMENT '结构化病历内容',
+    structured_payload JSON DEFAULT NULL COMMENT '完整结构化报告载荷',
+    created_at DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP COMMENT '创建时间',
+    updated_at DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP COMMENT '更新时间',
+    CONSTRAINT fk_report_result_session FOREIGN KEY (session_id) REFERENCES conversation_session(id),
+    INDEX idx_report_result_session_id (session_id)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COMMENT='报告结果表';
+
+-- ============================================================
+-- 9. 知识库文档表
 -- ============================================================
 DROP TABLE IF EXISTS knowledge_document;
 CREATE TABLE knowledge_document (
@@ -169,7 +230,7 @@ CREATE TABLE knowledge_document (
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COMMENT='知识库文档表';
 
 -- ============================================================
--- 7. 知识切片表
+-- 10. 知识切片表
 -- ============================================================
 DROP TABLE IF EXISTS knowledge_chunk;
 CREATE TABLE knowledge_chunk (
@@ -188,7 +249,7 @@ CREATE TABLE knowledge_chunk (
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COMMENT='知识切片表';
 
 -- ============================================================
--- 8. 智能体执行日志表
+-- 11. 智能体执行日志表
 -- ============================================================
 DROP TABLE IF EXISTS agent_execution_log;
 CREATE TABLE agent_execution_log (
@@ -216,4 +277,3 @@ SET FOREIGN_KEY_CHECKS = 1;
 -- ============================================================
 -- INSERT INTO sys_user (username, password_hash, real_name, role)
 -- VALUES ('admin', 'your_password_hash_here', '系统管理员', 'admin');
-

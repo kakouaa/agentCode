@@ -246,7 +246,41 @@ Get latest report result for a case.
 Response `200`: report run response  
 Response `404`: `NOT_FOUND`
 
-## 3.6 Orchestration Module
+## 3.6 RAG Retrieval Module
+
+### POST `/rag/index`
+Upsert 文档并完成分块向量索引（ChromaDB）。
+
+Request params:
+- `documents[]` required
+- `documents[].department` optional
+- `documents[].language` optional
+- `embedding_model` optional
+- `namespace` optional
+- `chunk_size` optional (default 500)
+
+Response `202` data:
+```json
+{
+  "job_id": "b7ccefaf-0ce4-4b06-9505-0a5bf90fa1f4",
+  "accepted_count": 2
+}
+```
+
+### POST `/rag/retrieve`
+按查询在 ChromaDB 中进行向量召回并返回知识切片。
+
+Request params:
+- `query` string, required
+- `top_k` integer, optional (default 5, max 20)
+- `filters.source_type` optional
+- `filters.department` optional
+- `filters.language` optional
+
+Response `200` data:
+- `chunks[]`: `{source_id, title, section, snippet, score, source_type, published_at}`
+
+## 3.7 Orchestration Module
 
 ### POST `/cases/{case_id}/runs`
 Asynchronously run full pipeline.

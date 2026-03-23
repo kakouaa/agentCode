@@ -52,6 +52,30 @@ class SysUserModel(Base):
         "StructuredMedicalRecordModel",
         back_populates="user",
     )
+    access_tokens: Mapped[List["UserAccessTokenModel"]] = relationship(
+        "UserAccessTokenModel",
+        back_populates="user",
+        cascade="all, delete-orphan",
+    )
+
+
+class UserAccessTokenModel(Base):
+    __tablename__ = "user_access_token"
+
+    id: Mapped[int] = mapped_column(ID_TYPE, primary_key=True, autoincrement=True)
+    user_id: Mapped[int] = mapped_column(
+        ID_TYPE,
+        ForeignKey("sys_user.id"),
+        nullable=False,
+        index=True,
+    )
+    jti: Mapped[str] = mapped_column(String(64), nullable=False, unique=True, index=True)
+    token_type: Mapped[str] = mapped_column(String(20), nullable=False, default="access")
+    expires_at: Mapped[datetime] = mapped_column(DateTime, nullable=False, index=True)
+    revoked_at: Mapped[Optional[datetime]] = mapped_column(DateTime, nullable=True, index=True)
+    created_at: Mapped[datetime] = mapped_column(DateTime, nullable=False, default=datetime.utcnow)
+
+    user: Mapped[SysUserModel] = relationship("SysUserModel", back_populates="access_tokens")
 
 
 class ConversationSessionModel(Base):
@@ -93,6 +117,16 @@ class ConversationSessionModel(Base):
     )
     diagnosis_results: Mapped[List["DiagnosisResultModel"]] = relationship(
         "DiagnosisResultModel",
+        back_populates="session",
+        cascade="all, delete-orphan",
+    )
+    review_results: Mapped[List["ReviewResultModel"]] = relationship(
+        "ReviewResultModel",
+        back_populates="session",
+        cascade="all, delete-orphan",
+    )
+    report_results: Mapped[List["ReportResultModel"]] = relationship(
+        "ReportResultModel",
         back_populates="session",
         cascade="all, delete-orphan",
     )
@@ -220,6 +254,69 @@ class StructuredMedicalRecordModel(Base):
         back_populates="structured_records",
     )
     user: Mapped[SysUserModel] = relationship("SysUserModel", back_populates="medical_records")
+
+
+class ReviewResultModel(Base):
+    __tablename__ = "review_result"
+
+    id: Mapped[int] = mapped_column(ID_TYPE, primary_key=True, autoincrement=True)
+    session_id: Mapped[int] = mapped_column(
+        ID_TYPE,
+        ForeignKey("conversation_session.id"),
+        nullable=False,
+        index=True,
+    )
+    risk_level: Mapped[Optional[str]] = mapped_column(String(20), nullable=True, index=True)
+    logic_consistency: Mapped[Optional[str]] = mapped_column(String(20), nullable=True)
+    safety_flags: Mapped[Optional[List[str]]] = mapped_column(JSON, nullable=True)
+    hallucination_flags: Mapped[Optional[List[str]]] = mapped_column(JSON, nullable=True)
+    review_comments: Mapped[Optional[str]] = mapped_column(Text, nullable=True)
+    revised_advice: Mapped[Optional[str]] = mapped_column(Text, nullable=True)
+    structured_payload: Mapped[Optional[Dict[str, Any]]] = mapped_column(JSON, nullable=True)
+    created_at: Mapped[datetime] = mapped_column(DateTime, nullable=False, default=datetime.utcnow)
+    updated_at: Mapped[datetime] = mapped_column(
+        DateTime,
+        nullable=False,
+        default=datetime.utcnow,
+        onupdate=datetime.utcnow,
+    )
+
+    session: Mapped[ConversationSessionModel] = relationship(
+        "ConversationSessionModel",
+        back_populates="review_results",
+    )
+
+
+class ReportResultModel(Base):
+    __tablename__ = "report_result"
+
+    id: Mapped[int] = mapped_column(ID_TYPE, primary_key=True, autoincrement=True)
+    session_id: Mapped[int] = mapped_column(
+        ID_TYPE,
+        ForeignKey("conversation_session.id"),
+        nullable=False,
+        index=True,
+    )
+    summary: Mapped[Optional[str]] = mapped_column(Text, nullable=True)
+    key_findings: Mapped[Optional[List[str]]] = mapped_column(JSON, nullable=True)
+    risk_alerts: Mapped[Optional[List[str]]] = mapped_column(JSON, nullable=True)
+    recommended_plan: Mapped[Optional[List[str]]] = mapped_column(JSON, nullable=True)
+    follow_up: Mapped[Optional[str]] = mapped_column(Text, nullable=True)
+    markdown_report: Mapped[Optional[str]] = mapped_column(Text, nullable=True)
+    structured_record: Mapped[Optional[Dict[str, Any]]] = mapped_column(JSON, nullable=True)
+    structured_payload: Mapped[Optional[Dict[str, Any]]] = mapped_column(JSON, nullable=True)
+    created_at: Mapped[datetime] = mapped_column(DateTime, nullable=False, default=datetime.utcnow)
+    updated_at: Mapped[datetime] = mapped_column(
+        DateTime,
+        nullable=False,
+        default=datetime.utcnow,
+        onupdate=datetime.utcnow,
+    )
+
+    session: Mapped[ConversationSessionModel] = relationship(
+        "ConversationSessionModel",
+        back_populates="report_results",
+    )
 
 
 class KnowledgeDocumentModel(Base):
